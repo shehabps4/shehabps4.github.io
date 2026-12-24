@@ -1,11 +1,10 @@
 /* ==========================================================================
    مكتب الشهاب لصيانة الأجهزة الإلكترونية — المهندس أحمد ماجد
-   PlayStation 4 Edition: Scattered Official Games Wall + PS4 Icons Theme
+   PS4 WebKit Ultra-Lite Edition (Zero Animations / Zero Blur / 1 Static BG)
    ========================================================================== */
 
 :root {
   --ps-navy: #040916;
-  --ps-cobalt: #003b95;
   --ps-blue: #0070d1;
   --ps-cyan: #00d4ff;
 
@@ -16,16 +15,14 @@
 
   --gold-bright: #fff4be;
   --gold-primary: #f8c948;
-  --gold-deep: #c48718;
 
-  --glass-bg: rgba(4, 12, 28, 0.8);
-  --glass-strong: rgba(4, 13, 32, 0.9);
+  --panel-bg: rgba(5, 13, 30, 0.9);
+  --panel-strong: rgba(4, 12, 28, 0.94);
   --text-main: #f4f8ff;
-  --text-muted: #b0c6e6;
+  --text-muted: #b3c9e8;
 
-  --font-arabic: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
-  --font-display: "Orbitron", "Chakra Petch", "Segoe UI", Arial, sans-serif;
-  --font-tech: "Chakra Petch", "Segoe UI", Arial, sans-serif;
+  --font-arabic: "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-display: "Eurostile", "Bank Gothic", "Bahnschrift", "Segoe UI", Arial, sans-serif;
 }
 
 *,
@@ -34,150 +31,31 @@
   box-sizing: border-box;
 }
 
-html {
+html,
+body {
   margin: 0;
   padding: 0;
+  min-height: 100vh;
+  width: 100%;
   background-color: var(--ps-navy);
   color: var(--text-main);
   font-family: var(--font-arabic);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
+/* خلفية واحدة ثابتة وخفيفة جداً (~124KB) تضم 24 لعبة مبعثرة بدون أي طلبات خارجية أو حركات */
 body {
-  position: relative;
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  width: 100%;
-  overflow-x: hidden;
-  background-color: var(--ps-navy);
-}
-
-/* ==========================================================================
-   خلفية الألعاب المبعثرة (24 غلاف لعبة متداخل بزوايا مبعثرة تملأ 100% من الشاشة)
-   ========================================================================== */
-.games-wallpaper-fallback {
-  position: fixed;
-  inset: -12px;
-  z-index: 0;
-  pointer-events: none;
-  background-image: url("assets/bg-games-collage.jpg");
+  background-image: url("assets/bg-ps4-lite.jpg");
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
-  filter: saturate(1.1) brightness(0.75);
+  overflow-x: hidden;
 }
 
-.scattered-games-wall {
-  position: fixed;
-  inset: -5% -4%;
-  z-index: 1;
-  pointer-events: none;
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  grid-template-rows: repeat(4, 1fr);
-  gap: 8px;
-  padding: 6px;
-}
-
-.game-tile {
-  position: relative;
-  width: 112%;
-  height: 116%;
-  justify-self: center;
-  align-self: center;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 2px solid rgba(56, 182, 255, 0.34);
-  background: #061025;
-  box-shadow:
-    0 12px 26px rgba(0, 0, 0, 0.78),
-    0 0 14px rgba(0, 88, 196, 0.28);
-  transition: opacity 0.3s ease;
-}
-
-.game-tile img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  filter: saturate(1.16) contrast(1.06) brightness(0.9);
-}
-
-/* بعثرة وتداخل حقيقي بزوايا وإزاحات ومستويات عمق متفاوتة لكل لعبة */
-.t1  { transform: rotate(-9deg)  translate(-4%, -6%) scale(1.08); z-index: 2; }
-.t2  { transform: rotate(7deg)   translate(3%, -4%)  scale(1.06); z-index: 3; }
-.t3  { transform: rotate(-6deg)  translate(-2%, 5%)  scale(1.07); z-index: 1; }
-.t4  { transform: rotate(9deg)   translate(4%, -5%)  scale(1.08); z-index: 2; }
-.t5  { transform: rotate(-8deg)  translate(-3%, 4%)  scale(1.06); z-index: 3; }
-.t6  { transform: rotate(10deg)  translate(5%, -3%)  scale(1.09); z-index: 2; }
-
-.t7  { transform: rotate(-11deg) translate(-5%, 3%)  scale(1.12); z-index: 4; border-color: rgba(248, 201, 72, 0.55); }
-.t8  { transform: rotate(8deg)   translate(2%, -5%)  scale(1.09); z-index: 3; border-color: rgba(255, 102, 102, 0.48); }
-.t9  { transform: rotate(-5deg)  translate(-2%, 4%)  scale(1.06); z-index: 1; }
-.t10 { transform: rotate(6deg)   translate(3%, -3%)  scale(1.06); z-index: 2; }
-.t11 { transform: rotate(-9deg)  translate(-2%, -4%) scale(1.10); z-index: 4; border-color: rgba(255, 102, 102, 0.52); }
-.t12 { transform: rotate(11deg)  translate(5%, 3%)   scale(1.12); z-index: 4; border-color: rgba(64, 226, 160, 0.52); }
-
-.t13 { transform: rotate(9deg)   translate(-5%, 4%)  scale(1.11); z-index: 4; border-color: rgba(255, 102, 102, 0.48); }
-.t14 { transform: rotate(-10deg) translate(3%, 5%)   scale(1.10); z-index: 3; border-color: rgba(248, 201, 72, 0.52); }
-.t15 { transform: rotate(5deg)   translate(-3%, -4%) scale(1.06); z-index: 1; }
-.t16 { transform: rotate(-7deg)  translate(2%, 5%)   scale(1.06); z-index: 2; }
-.t17 { transform: rotate(10deg)  translate(-2%, 4%)  scale(1.09); z-index: 3; border-color: rgba(64, 226, 160, 0.5); }
-.t18 { transform: rotate(-8deg)  translate(5%, -4%)  scale(1.11); z-index: 4; border-color: rgba(56, 182, 255, 0.55); }
-
-.t19 { transform: rotate(-7deg)  translate(-4%, 6%)  scale(1.08); z-index: 3; }
-.t20 { transform: rotate(11deg)  translate(3%, 3%)   scale(1.07); z-index: 2; }
-.t21 { transform: rotate(-9deg)  translate(-2%, -3%) scale(1.08); z-index: 3; }
-.t22 { transform: rotate(8deg)   translate(3%, 5%)   scale(1.07); z-index: 1; }
-.t23 { transform: rotate(-10deg) translate(-3%, 4%)  scale(1.08); z-index: 3; }
-.t24 { transform: rotate(7deg)   translate(4%, 6%)   scale(1.09); z-index: 2; }
-
-/* طبقة دمج بلايستيشنية متوازنة: تُظهر صور الألعاب المبعثرة بوضوح وتُعمّق المركز لقراءة مريحة */
-.ps-scrim-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 46% 48% at 50% 48%, rgba(3, 10, 26, 0.82) 0%, rgba(4, 14, 38, 0.44) 55%, rgba(2, 16, 48, 0.24) 100%),
-    linear-gradient(180deg, rgba(2, 10, 28, 0.62) 0%, rgba(0, 48, 135, 0.14) 22%, rgba(0, 48, 135, 0.12) 78%, rgba(2, 10, 26, 0.68) 100%);
-}
-
-/* أيقونات PlayStation 4 العائمة المضيئة */
-.ps-floating-icons {
-  position: fixed;
-  inset: 0;
-  z-index: 3;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.ps-float {
-  position: absolute;
-  opacity: 0.62;
-  filter: drop-shadow(0 0 12px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 14px rgba(0, 180, 255, 0.55));
-  animation: floatGentle 7s ease-in-out infinite;
-}
-
-.ps-f1 { top: 20%; right: 2.8%; animation-delay: 0s; }
-.ps-f2 { top: 21%; left: 3%; animation-delay: 1.4s; }
-.ps-f3 { bottom: 23%; right: 3.4%; animation-delay: 2.6s; }
-.ps-f4 { bottom: 24%; left: 3.6%; animation-delay: 3.8s; }
-.ps-f5 { top: 47%; left: 2%; opacity: 0.52; animation-delay: 1.9s; }
-.ps-f6 { top: 48%; right: 1.8%; opacity: 0.52; animation-delay: 3.1s; }
-
-/* ==========================================================================
-   الهيكل الرئيسي للواجهة
-   ========================================================================== */
 .host-shell {
-  position: relative;
-  z-index: 4;
   min-height: 100vh;
-  max-width: 1380px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: clamp(12px, 1.9vh, 22px) clamp(16px, 2.8vw, 40px) clamp(10px, 1.5vh, 18px);
+  padding: 16px 28px 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -185,43 +63,37 @@ body {
 }
 
 /* ==========================================================================
-   1. الترويسة العلوية (زجاج بلايستيشن داكن واضح فوق خلفيات الألعاب)
+   1. الترويسة العلوية الثابتة الخفيفة
    ========================================================================== */
 .top-header {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
   flex-wrap: wrap;
   padding: 10px 18px;
-  border-radius: 18px;
-  background: var(--glass-bg);
-  border: 1px solid rgba(56, 182, 255, 0.38);
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.65),
-    0 0 24px rgba(0, 112, 209, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  border-radius: 16px;
+  background: var(--panel-bg);
+  border: 1px solid rgba(56, 182, 255, 0.42);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
 }
 
 .brand-cluster {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 13px;
 }
 
 .brand-logo-wrap {
-  width: clamp(48px, 5.4vh, 58px);
-  height: clamp(48px, 5.4vh, 58px);
+  width: 52px;
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 14px;
-  background: radial-gradient(circle at center, rgba(0, 112, 209, 0.38), rgba(5, 11, 26, 0.88));
+  border-radius: 12px;
+  background: #081838;
   border: 1px solid rgba(248, 201, 72, 0.5);
-  box-shadow: 0 0 18px rgba(0, 168, 255, 0.3);
   flex-shrink: 0;
 }
 
@@ -237,16 +109,11 @@ body {
 
 .office-name {
   margin: 0;
-  font-family: var(--font-arabic);
-  font-size: clamp(1.12rem, 2.05vw, 1.62rem);
+  font-size: clamp(1.1rem, 2vw, 1.58rem);
   font-weight: 800;
-  line-height: 1.24;
-  color: var(--gold-bright);
-  background: linear-gradient(95deg, #fff8d4 0%, #f9cc4c 52%, #7aefff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.8));
+  line-height: 1.25;
+  color: #ffe27a;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
 }
 
 .host-title-row {
@@ -264,82 +131,72 @@ body {
   padding: 2px 8px;
   border-radius: 6px;
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.08em;
   color: #ffffff;
-  background: linear-gradient(135deg, #0070d1 0%, #00439c 100%);
-  border: 1px solid rgba(110, 224, 255, 0.6);
-  box-shadow: 0 0 12px rgba(0, 140, 255, 0.5);
+  background: #0058b8;
+  border: 1px solid #66d9ff;
 }
 
 .host-title {
   margin: 0;
-  font-family: var(--font-tech);
+  font-family: var(--font-display);
   font-size: clamp(0.8rem, 1.05vw, 0.94rem);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: #d6e9ff;
   text-transform: uppercase;
 }
 
-/* أزرار PlayStation 4 المضيئة في منتصف الترويسة */
+/* أزرار PlayStation 4 الثابتة في الترويسة */
 .header-ps-buttons {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: 999px;
-  background: rgba(3, 9, 22, 0.78);
-  border: 1px solid rgba(0, 168, 255, 0.34);
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.68);
+  background: #040b1a;
+  border: 1px solid rgba(0, 168, 255, 0.35);
 }
 
 .ps-btn {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at 35% 30%, #1c2f56, #070e1d);
+  background: #0b1833;
   border: 1.5px solid currentColor;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
-.ps-btn:hover {
-  transform: translateY(-2px) scale(1.08);
-}
-
-.ps-btn-tri { color: var(--ps-tri); box-shadow: 0 0 12px rgba(64, 226, 160, 0.34); }
-.ps-btn-cir { color: var(--ps-cir); box-shadow: 0 0 12px rgba(255, 102, 102, 0.34); }
-.ps-btn-cro { color: var(--ps-cro); box-shadow: 0 0 12px rgba(107, 158, 255, 0.38); }
-.ps-btn-sqr { color: var(--ps-sqr); box-shadow: 0 0 12px rgba(240, 126, 224, 0.34); }
+.ps-btn-tri { color: var(--ps-tri); }
+.ps-btn-cir { color: var(--ps-cir); }
+.ps-btn-cro { color: var(--ps-cro); }
+.ps-btn-sqr { color: var(--ps-sqr); }
 
 /* شارة المهندس أحمد ماجد */
 .engineer-badge {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
-  padding: 7px 15px 7px 17px;
-  border-radius: 13px;
-  background: linear-gradient(135deg, rgba(0, 59, 149, 0.5) 0%, rgba(7, 16, 38, 0.94) 100%);
-  border: 1px solid rgba(248, 201, 72, 0.54);
-  box-shadow:
-    0 6px 18px rgba(0, 0, 0, 0.5),
-    0 0 16px rgba(248, 201, 72, 0.16);
+  gap: 10px;
+  padding: 7px 14px 7px 16px;
+  border-radius: 12px;
+  background: #081838;
+  border: 1px solid rgba(248, 201, 72, 0.55);
 }
 
 .badge-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 35px;
+  height: 35px;
+  border-radius: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--gold-primary);
-  background: linear-gradient(145deg, rgba(248, 201, 72, 0.22), rgba(0, 112, 209, 0.28));
-  border: 1px solid rgba(248, 201, 72, 0.52);
+  background: #0f244d;
+  border: 1px solid rgba(248, 201, 72, 0.5);
   flex-shrink: 0;
 }
 
@@ -347,7 +204,7 @@ body {
   display: flex;
   flex-direction: column;
   text-align: right;
-  line-height: 1.24;
+  line-height: 1.25;
 }
 
 .engineer-role {
@@ -357,19 +214,18 @@ body {
 }
 
 .engineer-name {
-  font-size: clamp(0.94rem, 1.25vw, 1.08rem);
+  font-size: clamp(0.94rem, 1.22vw, 1.08rem);
   font-weight: 800;
   color: #fff6cf;
-  text-shadow: 0 0 10px rgba(248, 201, 72, 0.38);
 }
 
 /* ==========================================================================
-   2. شريط إضاءة PlayStation 4 الأزرق الفاصل
+   2. الخط الفاصل الأزرق
    ========================================================================== */
 .divider-wrap {
   position: relative;
   width: 94%;
-  margin: clamp(8px, 1.2vh, 14px) auto 0;
+  margin: 10px auto 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -380,32 +236,19 @@ body {
   height: 2px;
   margin: 0;
   border: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(0, 112, 209, 0.55) 14%,
-    rgba(0, 212, 255, 0.95) 36%,
-    rgba(248, 201, 72, 0.95) 50%,
-    rgba(0, 212, 255, 0.95) 64%,
-    rgba(0, 112, 209, 0.55) 86%,
-    transparent 100%
-  );
-  box-shadow: 0 0 16px rgba(0, 180, 255, 0.72);
+  background: linear-gradient(90deg, transparent, #0070d1 18%, #00d4ff 38%, #f8c948 50%, #00d4ff 62%, #0070d1 82%, transparent);
 }
 
 .divider-lightbar {
   position: absolute;
-  width: 92px;
+  width: 84px;
   height: 4px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #00d4ff, #fff5c4, #00d4ff);
-  box-shadow:
-    0 0 14px #00d4ff,
-    0 0 26px rgba(0, 112, 209, 0.95);
+  background: #00d4ff;
 }
 
 /* ==========================================================================
-   3. المنطقة الرئيسية: شريط #msgs + الشعار المركزي GoldHEN + بطاقات PS4
+   3. المنطقة الرئيسية الثابتة (شريط #msgs + شعار GoldHEN + بطاقات PS4)
    ========================================================================== */
 .stage-main {
   width: 100%;
@@ -414,167 +257,86 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(12px, 2.2vh, 22px);
-  padding: clamp(8px, 1.5vh, 18px) 0;
+  gap: 16px;
+  padding: 10px 0;
 }
 
-/* شريط الحالة الرئيسي مع أيقونات DualShock 4 المضيئة */
 .status-banner {
-  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 16px;
   max-width: 96%;
-  padding: clamp(11px, 1.45vh, 15px) clamp(20px, 2.8vw, 34px);
+  padding: 12px 28px;
   border-radius: 999px;
-  background: var(--glass-strong);
-  border: 1.5px solid rgba(0, 196, 255, 0.62);
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.75),
-    0 0 34px rgba(0, 112, 209, 0.42),
-    inset 0 1px 0 rgba(255, 246, 204, 0.28);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--panel-strong);
+  border: 1.5px solid #00bfff;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.68);
 }
 
 .banner-ps-pair {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
-.ps-sym-tri { color: var(--ps-tri); filter: drop-shadow(0 0 7px rgba(64, 226, 160, 0.8)); }
-.ps-sym-cir { color: var(--ps-cir); filter: drop-shadow(0 0 7px rgba(255, 102, 102, 0.8)); }
-.ps-sym-cro { color: var(--ps-cro); filter: drop-shadow(0 0 7px rgba(107, 158, 255, 0.85)); }
-.ps-sym-sqr { color: var(--ps-sqr); filter: drop-shadow(0 0 7px rgba(240, 126, 224, 0.8)); }
+.ps-sym-tri { color: var(--ps-tri); }
+.ps-sym-cir { color: var(--ps-cir); }
+.ps-sym-cro { color: var(--ps-cro); }
+.ps-sym-sqr { color: var(--ps-sqr); }
 
-/* العبارة المطلوبة بوضوح تام وبخط Orbitron ذهبي-سماوي مميز */
+/* عبارة التوافق بخط تقني مميز ولون ذهبي-سماوي واضح بدون فلاتر ثقيلة */
 #msgs {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(0.98rem, 1.98vw, 1.72rem);
+  font-size: clamp(1rem, 2.05vw, 1.76rem);
   font-weight: 800;
-  letter-spacing: 0.055em;
-  line-height: 1.35;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
   text-align: center;
-  color: #ffe27a;
-  background: linear-gradient(90deg, #75f0ff 0%, #fff6cc 22%, #ffd147 50%, #fff6cc 78%, #75f0ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 14px rgba(248, 201, 72, 0.42)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.95));
+  color: #ffd859;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 180, 255, 0.4);
 }
 
-/* مسرح الشعار المركزي GoldHEN */
 .emblem-stage {
-  position: relative;
-  width: clamp(232px, 34vh, 326px);
-  height: clamp(232px, 34vh, 326px);
+  width: clamp(220px, 34vh, 310px);
+  height: clamp(220px, 34vh, 310px);
   display: flex;
   align-items: center;
   justify-content: center;
-}
-
-.emblem-aura {
-  position: absolute;
-  inset: -20%;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle closest-side,
-    rgba(4, 12, 32, 0.9) 0%,
-    rgba(0, 92, 186, 0.52) 38%,
-    rgba(0, 52, 130, 0.34) 62%,
-    rgba(4, 10, 26, 0) 100%
-  );
-  animation: auraBreathe 4.6s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.emblem-orbit {
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.orbit-outer {
-  inset: -3%;
-  border: 1.5px dashed rgba(0, 212, 255, 0.5);
-  animation: spinSlow 34s linear infinite;
-}
-
-.orbit-inner {
-  inset: 3%;
-  border: 2px solid transparent;
-  border-top-color: rgba(0, 212, 255, 0.9);
-  border-bottom-color: rgba(248, 201, 72, 0.88);
-  animation: spinReverse 20s linear infinite;
-}
-
-.emblem-core {
-  position: relative;
-  z-index: 2;
-  width: 90%;
-  height: 90%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.35s ease;
-}
-
-.emblem-core:hover {
-  transform: scale(1.04);
 }
 
 .goldhen-emblem {
   width: 100%;
   height: 100%;
   display: block;
-  filter:
-    drop-shadow(0 18px 36px rgba(0, 0, 0, 0.9))
-    drop-shadow(0 0 24px rgba(0, 140, 255, 0.4));
 }
 
-/* ==========================================================================
-   بطاقات أيقونات PlayStation 4 التعريفية
-   ========================================================================== */
+/* بطاقات أيقونات PlayStation 4 الثابتة */
 .info-icons-strip {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1060px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 12px;
 }
 
 .info-chip {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  border-radius: 15px;
-  background: var(--glass-bg);
+  gap: 11px;
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: var(--panel-bg);
   border: 1px solid rgba(56, 182, 255, 0.42);
-  box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.68),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-}
-
-.info-chip:hover {
-  transform: translateY(-3px);
-  border-color: rgba(248, 201, 72, 0.72);
-  box-shadow:
-    0 14px 32px rgba(0, 0, 0, 0.72),
-    0 0 20px rgba(0, 140, 255, 0.3);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.58);
 }
 
 .chip-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 11px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -583,16 +345,14 @@ body {
 
 .chip-icon-psblue {
   color: #66d9ff;
-  background: linear-gradient(145deg, rgba(0, 112, 209, 0.38), rgba(0, 48, 135, 0.3));
-  border: 1px solid rgba(56, 182, 255, 0.56);
-  box-shadow: 0 0 14px rgba(0, 140, 255, 0.32);
+  background: #092049;
+  border: 1px solid rgba(56, 182, 255, 0.55);
 }
 
 .chip-icon-gold {
   color: var(--gold-primary);
-  background: linear-gradient(145deg, rgba(248, 201, 72, 0.24), rgba(0, 72, 168, 0.26));
-  border: 1px solid rgba(248, 201, 72, 0.54);
-  box-shadow: 0 0 14px rgba(248, 201, 72, 0.26);
+  background: #142244;
+  border: 1px solid rgba(248, 201, 72, 0.55);
 }
 
 .chip-text {
@@ -610,7 +370,6 @@ body {
 }
 
 .chip-value {
-  font-family: var(--font-arabic);
   font-size: 0.9rem;
   font-weight: 800;
   color: #ffffff;
@@ -620,13 +379,13 @@ body {
 }
 
 .chip-value[dir="ltr"] {
-  font-family: var(--font-tech);
+  font-family: var(--font-display);
   letter-spacing: 0.04em;
   color: #ffe89e;
 }
 
 /* ==========================================================================
-   4. التذييل السفلي (توقيع مكتب الشهاب والمهندس أحمد ماجد)
+   4. التذييل الثابت
    ========================================================================== */
 .bottom-footer {
   width: 100%;
@@ -640,17 +399,13 @@ body {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  padding: 8px 24px;
+  gap: 12px;
+  padding: 7px 22px;
   border-radius: 999px;
-  background: var(--glass-bg);
-  border: 1px solid rgba(56, 182, 255, 0.38);
-  box-shadow:
-    0 8px 26px rgba(0, 0, 0, 0.65),
-    0 0 18px rgba(0, 112, 209, 0.25);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  font-size: clamp(0.84rem, 1.08vw, 0.96rem);
+  background: var(--panel-bg);
+  border: 1px solid rgba(56, 182, 255, 0.4);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+  font-size: clamp(0.84rem, 1.05vw, 0.96rem);
   font-weight: 800;
   color: #dbeaff;
 }
@@ -678,49 +433,11 @@ body {
 }
 
 /* ==========================================================================
-   الحركات الانسيابية الخفيفة
-   ========================================================================== */
-@keyframes floatGentle {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(4deg);
-  }
-}
-
-@keyframes auraBreathe {
-  0%, 100% {
-    opacity: 0.88;
-    transform: scale(0.96);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.05);
-  }
-}
-
-@keyframes spinSlow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-@keyframes spinReverse {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-
-/* ==========================================================================
-   التجاوب الكامل مع الشاشات المختلفة (1080p / 720p / التابلت / الهاتف)
+   التجاوب مع الشاشات المختلفة
    ========================================================================== */
 @media (max-width: 1100px) {
   .header-ps-buttons {
     display: none;
-  }
-
-  .scattered-games-wall {
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(6, 1fr);
   }
 }
 
@@ -732,7 +449,7 @@ body {
 
   .brand-cluster {
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
 
   .brand-text,
@@ -745,22 +462,16 @@ body {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: 680px;
   }
-
-  .ps-floating-icons {
-    display: none;
-  }
 }
 
 @media (max-width: 560px) {
-  .scattered-games-wall {
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(8, 1fr);
+  .host-shell {
+    padding: 12px 14px;
   }
 
   .status-banner {
-    border-radius: 18px;
-    padding: 12px 14px;
-    gap: 10px;
+    border-radius: 16px;
+    padding: 10px 14px;
   }
 
   .banner-ps-pair {
@@ -772,21 +483,7 @@ body {
   }
 
   .emblem-stage {
-    width: 226px;
-    height: 226px;
-  }
-
-  .signature-bar {
-    border-radius: 16px;
-    padding: 10px 16px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ps-float,
-  .emblem-aura,
-  .orbit-outer,
-  .orbit-inner {
-    animation: none;
+    width: 220px;
+    height: 220px;
   }
 }
