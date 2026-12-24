@@ -11,37 +11,67 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- طبقة خلفيات الألعاب المبعثرة تملأ الشاشة بالكامل -->
-  <div class="games-wallpaper" aria-hidden="true"></div>
-  <!-- طبقة تظليل بلايستيشن الأزرق العميق لضمان وضوح النصوص والأيقونات -->
+  <!-- الطبقة الاحتياطية المحلية لخلفيات الألعاب المبعثرة (للعمل الفوري وحتى بدون إنترنت) -->
+  <div class="games-wallpaper-fallback" aria-hidden="true"></div>
+
+  <!-- جدار صور الألعاب المبعثرة المتداخلة يملأ كامل الخلفية (مورتال كومبات، رزدنت إيفل، غوست أوف تسوشيما، كول أوف ديوتي، وبقية ألعاب PS4) -->
+  <div class="scattered-games-wall" dir="ltr" aria-hidden="true">
+    <!-- الصف 1 -->
+    <div class="game-tile t1"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/307780/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t2"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/883710/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t3"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1593500/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t4"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1174180/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t5"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/476600/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t6"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1888930/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+
+    <!-- الصف 2 (الواجهات الأوضح على الجانبين: مورتال كومبات 11، رزدنت إيفل 4، غوست أوف تسوشيما، كول أوف ديوتي) -->
+    <div class="game-tile t7"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/976310/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t8"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t9"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817070/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t10"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t11"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2215430/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t12"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1938090/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+
+    <!-- الصف 3 (الواجهات الأوضح على الجانبين: رزدنت إيفل فيليج، مورتال كومبات 1، كول أوف ديوتي بلاك أوبس 3، غود أوف وور راغناروك) -->
+    <div class="game-tile t13"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1196590/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t14"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1971870/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t15"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1245620/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t16"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1659420/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t17"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/311210/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t18"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+
+    <!-- الصف 4 -->
+    <div class="game-tile t19"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/952060/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t20"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1259420/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t21"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/814380/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t22"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1091500/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t23"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1151640/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+    <div class="game-tile t24"><img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg" alt="" loading="eager" onerror="this.parentElement.style.opacity='0'"></div>
+  </div>
+
+  <!-- طبقة تظليل بلايستيشن الأزرق العميق (تُبقي الألعاب واضحة وزاهية وتضمن قراءة فائقة للنصوص) -->
   <div class="ps-scrim-overlay" aria-hidden="true"></div>
 
-  <!-- أيقونات PlayStation 4 العائمة المضيئة على جانبي الخلفية -->
+  <!-- أيقونات PlayStation 4 العائمة المضيئة -->
   <div class="ps-floating-icons" aria-hidden="true">
-    <!-- مثلث أخضر -->
     <svg class="ps-float ps-f1" viewBox="0 0 48 48" width="44" height="44">
       <polygon points="24,6 42,38 6,38" fill="none" stroke="#40E2A0" stroke-width="3.6" stroke-linejoin="round"/>
     </svg>
-    <!-- دائرة حمراء -->
     <svg class="ps-float ps-f2" viewBox="0 0 48 48" width="42" height="42">
       <circle cx="24" cy="24" r="16" fill="none" stroke="#FF6666" stroke-width="3.6"/>
     </svg>
-    <!-- علامة X زرقاء -->
     <svg class="ps-float ps-f3" viewBox="0 0 48 48" width="42" height="42">
       <path d="M10 10 L38 38 M38 10 L10 38" fill="none" stroke="#6B9EFF" stroke-width="3.8" stroke-linecap="round"/>
     </svg>
-    <!-- مربع وردي -->
     <svg class="ps-float ps-f4" viewBox="0 0 48 48" width="40" height="40">
       <rect x="9" y="9" width="30" height="30" rx="2.5" fill="none" stroke="#F07EE0" stroke-width="3.6"/>
     </svg>
-    <!-- يد تحكم DualShock 4 شفافة متوهجة (يسار) -->
-    <svg class="ps-float ps-f5" viewBox="0 0 64 42" width="62" height="40">
+    <svg class="ps-float ps-f5" viewBox="0 0 64 42" width="64" height="42">
       <path d="M17 9 H47 C53 9 57 14 59 23 L60 31 C61 36 57 39 52 38 C48 37 46 33 43 29 H21 C18 33 16 37 12 38 C7 39 3 36 4 31 L5 23 C7 14 11 9 17 9 Z" fill="none" stroke="#38B6FF" stroke-width="2.4" stroke-linejoin="round"/>
       <rect x="24" y="12" width="16" height="8" rx="1.5" fill="none" stroke="#38B6FF" stroke-width="1.6"/>
       <circle cx="23" cy="24" r="3.5" fill="none" stroke="#38B6FF" stroke-width="1.8"/>
       <circle cx="41" cy="24" r="3.5" fill="none" stroke="#38B6FF" stroke-width="1.8"/>
     </svg>
-    <!-- جهاز PS4 المائل المتوهج (يمين) -->
     <svg class="ps-float ps-f6" viewBox="0 0 72 32" width="68" height="30">
       <polygon points="10,6 68,6 64,13 6,13" fill="none" stroke="#38B6FF" stroke-width="2"/>
       <line x1="8" y1="16.5" x2="62" y2="16.5" stroke="#00E5FF" stroke-width="2.4" stroke-linecap="round"/>
@@ -66,7 +96,6 @@
           <h1 class="office-name">مكتب الشهاب لصيانة الأجهزة الإلكترونية</h1>
           <div class="host-title-row" dir="ltr">
             <span class="ps4-pill-tag">
-              <!-- أيقونة جهاز PS4 المصغرة -->
               <svg viewBox="0 0 36 16" width="22" height="10" aria-hidden="true">
                 <polygon points="5,1 35,1 33,6 3,6" fill="#7CC8FF"/>
                 <line x1="4" y1="8" x2="32" y2="8" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round"/>
@@ -172,16 +201,12 @@
           <span class="chip-icon chip-icon-gold" aria-hidden="true">
             <svg viewBox="0 0 36 26" width="26" height="20" fill="none">
               <path d="M9.5 4.5 H26.5 C30 4.5 32.5 7.5 33.5 13.5 L34.2 19 C34.6 22 32.2 24 29.4 23.2 C27 22.5 25.8 20 24 17.5 H12 C10.2 20 9 22.5 6.6 23.2 C3.8 24 1.4 22 1.8 19 L2.5 13.5 C3.5 7.5 6 4.5 9.5 4.5 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-              <!-- Touchpad -->
               <rect x="13.5" y="6.5" width="9" height="4.5" rx="1" stroke="#00E5FF" stroke-width="1.2"/>
-              <!-- D-Pad -->
               <path d="M8.5 9.5 V13.5 M6.5 11.5 H10.5" stroke="#FFF4C2" stroke-width="1.5" stroke-linecap="round"/>
-              <!-- DualShock 4 Colored Action Dots -->
               <circle cx="27.5" cy="9.2" r="1.2" fill="#40E2A0"/>
               <circle cx="29.7" cy="11.4" r="1.2" fill="#FF6666"/>
               <circle cx="27.5" cy="13.6" r="1.2" fill="#6B9EFF"/>
               <circle cx="25.3" cy="11.4" r="1.2" fill="#F07EE0"/>
-              <!-- Twin Analog Sticks -->
               <circle cx="13.5" cy="14.6" r="2" stroke="#FFF4C2" stroke-width="1.3"/>
               <circle cx="22.5" cy="14.6" r="2" stroke="#FFF4C2" stroke-width="1.3"/>
             </svg>
@@ -223,7 +248,7 @@
       </section>
     </main>
 
-    <!-- 4. التذييل: توقيع مكتب الشهاب والمهندس مع لمسة أيقونات PS4 -->
+    <!-- 4. التذييل: توقيع مكتب الشهاب والمهندس -->
     <footer class="bottom-footer">
       <div class="signature-bar">
         <span class="sig-item">
