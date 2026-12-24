@@ -5,18 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>مكتب الشهاب لصيانة الأجهزة الإلكترونية | PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <!-- الخطوط الاحترافية للعربية والإنجليزية التقنية مع بدائل محلية للعمل دون إنترنت -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Chakra+Petch:wght@600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- طبقة الإضاءة المحيطية الخلفية -->
-  <div class="ambient-layer" aria-hidden="true"></div>
+  <!-- طبقة خلفيات الألعاب المبعثرة تملأ الشاشة بالكامل -->
+  <div class="games-wallpaper" aria-hidden="true"></div>
+  <!-- طبقة تظليل بلايستيشن الأزرق العميق لضمان وضوح النصوص والأيقونات -->
+  <div class="ps-scrim-overlay" aria-hidden="true"></div>
+
+  <!-- أيقونات PlayStation 4 العائمة المضيئة على جانبي الخلفية -->
+  <div class="ps-floating-icons" aria-hidden="true">
+    <!-- مثلث أخضر -->
+    <svg class="ps-float ps-f1" viewBox="0 0 48 48" width="44" height="44">
+      <polygon points="24,6 42,38 6,38" fill="none" stroke="#40E2A0" stroke-width="3.6" stroke-linejoin="round"/>
+    </svg>
+    <!-- دائرة حمراء -->
+    <svg class="ps-float ps-f2" viewBox="0 0 48 48" width="42" height="42">
+      <circle cx="24" cy="24" r="16" fill="none" stroke="#FF6666" stroke-width="3.6"/>
+    </svg>
+    <!-- علامة X زرقاء -->
+    <svg class="ps-float ps-f3" viewBox="0 0 48 48" width="42" height="42">
+      <path d="M10 10 L38 38 M38 10 L10 38" fill="none" stroke="#6B9EFF" stroke-width="3.8" stroke-linecap="round"/>
+    </svg>
+    <!-- مربع وردي -->
+    <svg class="ps-float ps-f4" viewBox="0 0 48 48" width="40" height="40">
+      <rect x="9" y="9" width="30" height="30" rx="2.5" fill="none" stroke="#F07EE0" stroke-width="3.6"/>
+    </svg>
+    <!-- يد تحكم DualShock 4 شفافة متوهجة (يسار) -->
+    <svg class="ps-float ps-f5" viewBox="0 0 64 42" width="62" height="40">
+      <path d="M17 9 H47 C53 9 57 14 59 23 L60 31 C61 36 57 39 52 38 C48 37 46 33 43 29 H21 C18 33 16 37 12 38 C7 39 3 36 4 31 L5 23 C7 14 11 9 17 9 Z" fill="none" stroke="#38B6FF" stroke-width="2.4" stroke-linejoin="round"/>
+      <rect x="24" y="12" width="16" height="8" rx="1.5" fill="none" stroke="#38B6FF" stroke-width="1.6"/>
+      <circle cx="23" cy="24" r="3.5" fill="none" stroke="#38B6FF" stroke-width="1.8"/>
+      <circle cx="41" cy="24" r="3.5" fill="none" stroke="#38B6FF" stroke-width="1.8"/>
+    </svg>
+    <!-- جهاز PS4 المائل المتوهج (يمين) -->
+    <svg class="ps-float ps-f6" viewBox="0 0 72 32" width="68" height="30">
+      <polygon points="10,6 68,6 64,13 6,13" fill="none" stroke="#38B6FF" stroke-width="2"/>
+      <line x1="8" y1="16.5" x2="62" y2="16.5" stroke="#00E5FF" stroke-width="2.4" stroke-linecap="round"/>
+      <polygon points="6,20 64,20 60,27 2,27" fill="none" stroke="#FFD452" stroke-width="2"/>
+    </svg>
+  </div>
 
   <div class="host-shell">
-    <!-- 1. الترويسة العلوية: اسم المكتب والشعار واسم المهندس -->
+    <!-- 1. الترويسة العلوية الفاخرة مع أيقونات PlayStation 4 واسم المكتب والمهندس -->
     <header class="top-header">
       <div class="brand-cluster">
         <div class="brand-logo-wrap">
@@ -24,20 +58,47 @@
             src="assets/logo-alshihab.svg"
             alt="شعار مكتب الشهاب لصيانة الأجهزة الإلكترونية"
             class="brand-logo"
-            width="58"
-            height="58"
+            width="56"
+            height="56"
           >
         </div>
         <div class="brand-text">
           <h1 class="office-name">مكتب الشهاب لصيانة الأجهزة الإلكترونية</h1>
-          <p class="host-title" dir="ltr">PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host</p>
+          <div class="host-title-row" dir="ltr">
+            <span class="ps4-pill-tag">
+              <!-- أيقونة جهاز PS4 المصغرة -->
+              <svg viewBox="0 0 36 16" width="22" height="10" aria-hidden="true">
+                <polygon points="5,1 35,1 33,6 3,6" fill="#7CC8FF"/>
+                <line x1="4" y1="8" x2="32" y2="8" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round"/>
+                <polygon points="3,10 33,10 31,15 1,15" fill="#F8CB4E"/>
+              </svg>
+              PS4
+            </span>
+            <p class="host-title">[5.05] 7.00 - 14.02 FW GoldHEN Host</p>
+          </div>
         </div>
+      </div>
+
+      <!-- مجموعة أزرار PlayStation 4 المضيئة في الترويسة -->
+      <div class="header-ps-buttons" aria-hidden="true">
+        <span class="ps-btn ps-btn-tri">
+          <svg viewBox="0 0 24 24" width="16" height="16"><polygon points="12,4 21,19 3,19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="ps-btn ps-btn-cir">
+          <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+        </span>
+        <span class="ps-btn ps-btn-cro">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 5 L19 19 M19 5 L5 19" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg>
+        </span>
+        <span class="ps-btn ps-btn-sqr">
+          <svg viewBox="0 0 24 24" width="16" height="16"><rect x="5" y="5" width="14" height="14" rx="1.2" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+        </span>
       </div>
 
       <!-- شارة المهندس المشرف -->
       <div class="engineer-badge" aria-label="المهندس المشرف">
         <span class="badge-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
             <circle cx="12" cy="10" r="2.6"/>
             <path d="M8.5 16.2c.9-1.5 2.1-2.2 3.5-2.2s2.6.7 3.5 2.2"/>
@@ -50,89 +111,108 @@
       </div>
     </header>
 
-    <!-- 2. الخط الفاصل المضيء (مماثل ومطوّر عن <hr> في الواجهة المرجعية) -->
+    <!-- 2. شريط إضاءة PlayStation 4 الأزرق الفاصل -->
     <div class="divider-wrap" aria-hidden="true">
       <hr class="tech-divider">
-      <span class="divider-diamond"></span>
+      <span class="divider-lightbar"></span>
     </div>
 
-    <!-- 3. المنطقة الرئيسية: رسالة حالة النظام + الشعار المركزي GoldHEN -->
+    <!-- 3. المنطقة الرئيسية: شريط الرسالة #msgs + شعار GoldHEN بأيقونات PS4 + بطاقات أيقونات PS4 -->
     <main class="stage-main">
-      <!-- شريط الحالة الرئيسي مع الإبقاء على id="msgs" والنص المطلوب حرفياً -->
+      <!-- شريط الحالة الرئيسي مع أيقونات DualShock 4 المضيئة على الجانبين وإبقاء id="msgs" والنص حرفياً -->
       <div class="status-banner">
-        <span class="status-dot" aria-hidden="true"></span>
+        <div class="banner-ps-pair" aria-hidden="true">
+          <svg class="ps-sym-tri" viewBox="0 0 24 24" width="18" height="18"><polygon points="12,4 21,19 3,19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+          <svg class="ps-sym-cir" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+        </div>
+
         <h1 id="msgs" dir="ltr">Only for PS4 with Firmware 5.05 and 7.00 to 14.02</h1>
-        <span class="status-dot" aria-hidden="true"></span>
+
+        <div class="banner-ps-pair" aria-hidden="true">
+          <svg class="ps-sym-cro" viewBox="0 0 24 24" width="18" height="18"><path d="M5 5 L19 19 M19 5 L5 19" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg>
+          <svg class="ps-sym-sqr" viewBox="0 0 24 24" width="18" height="18"><rect x="5" y="5" width="14" height="14" rx="1.2" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+        </div>
       </div>
 
-      <!-- الشعار المركزي المطوّر GoldHEN مع هالة إضاءة وحلقات تقنية -->
-      <section class="emblem-stage" aria-label="شعار GoldHEN">
+      <!-- الشعار المركزي GoldHEN المطوّر بأيقونات PlayStation 4 -->
+      <section class="emblem-stage" aria-label="شعار GoldHEN و PlayStation 4">
         <div class="emblem-aura" aria-hidden="true"></div>
         <div class="emblem-orbit orbit-outer" aria-hidden="true"></div>
         <div class="emblem-orbit orbit-inner" aria-hidden="true"></div>
         <div class="emblem-core">
           <img
             src="assets/GoldHEN.svg"
-            alt="GoldHEN Al-Shihab Edition"
+            alt="PlayStation 4 GoldHEN Al-Shihab Edition"
             class="goldhen-emblem"
-            width="280"
-            height="280"
+            width="290"
+            height="290"
           >
         </div>
       </section>
 
-      <!-- شريط الأيقونات التعريفية الاحترافية -->
-      <section class="info-icons-strip" aria-label="معلومات النظام والمكتب">
-        <!-- أيقونة دعم الإصدارات -->
+      <!-- شريط بطاقات وأيقونات PlayStation 4 الاحترافية -->
+      <section class="info-icons-strip" aria-label="مميزات PlayStation 4 ومكتب الشهاب">
+        <!-- 1. أيقونة جهاز PlayStation 4 المائل -->
         <div class="info-chip">
-          <span class="chip-icon chip-icon-cyan" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="6" width="20" height="12" rx="3"/>
-              <path d="M6 12h4M8 10v4"/>
-              <circle cx="15.5" cy="10.5" r="1" fill="currentColor" stroke="none"/>
-              <circle cx="18" cy="13" r="1" fill="currentColor" stroke="none"/>
+          <span class="chip-icon chip-icon-psblue" aria-hidden="true">
+            <svg viewBox="0 0 36 22" width="26" height="16" fill="none">
+              <polygon points="6,2 34,2 31,9 3,9" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <line x1="4" y1="11.5" x2="31" y2="11.5" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round"/>
+              <polygon points="4,14 32,14 29,20 1,20" fill="currentColor" fill-opacity="0.12" stroke="#FFD452" stroke-width="1.5" stroke-linejoin="round"/>
             </svg>
           </span>
           <div class="chip-text">
-            <span class="chip-label">دعم الإصدارات</span>
+            <span class="chip-label">أجهزة PlayStation 4</span>
             <span class="chip-value" dir="ltr">FW 5.05 • 7.00–14.02</span>
           </div>
         </div>
 
-        <!-- أيقونة نظام GoldHEN -->
+        <!-- 2. أيقونة يد تحكم DualShock 4 الأصلية بأزرارها الملونة -->
         <div class="info-chip">
           <span class="chip-icon chip-icon-gold" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 15.2 8.2 22 9.2 17 14 18.2 21 12 17.7 5.8 21 7 14 2 9.2 8.8 8.2 12 2"/>
+            <svg viewBox="0 0 36 26" width="26" height="20" fill="none">
+              <path d="M9.5 4.5 H26.5 C30 4.5 32.5 7.5 33.5 13.5 L34.2 19 C34.6 22 32.2 24 29.4 23.2 C27 22.5 25.8 20 24 17.5 H12 C10.2 20 9 22.5 6.6 23.2 C3.8 24 1.4 22 1.8 19 L2.5 13.5 C3.5 7.5 6 4.5 9.5 4.5 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <!-- Touchpad -->
+              <rect x="13.5" y="6.5" width="9" height="4.5" rx="1" stroke="#00E5FF" stroke-width="1.2"/>
+              <!-- D-Pad -->
+              <path d="M8.5 9.5 V13.5 M6.5 11.5 H10.5" stroke="#FFF4C2" stroke-width="1.5" stroke-linecap="round"/>
+              <!-- DualShock 4 Colored Action Dots -->
+              <circle cx="27.5" cy="9.2" r="1.2" fill="#40E2A0"/>
+              <circle cx="29.7" cy="11.4" r="1.2" fill="#FF6666"/>
+              <circle cx="27.5" cy="13.6" r="1.2" fill="#6B9EFF"/>
+              <circle cx="25.3" cy="11.4" r="1.2" fill="#F07EE0"/>
+              <!-- Twin Analog Sticks -->
+              <circle cx="13.5" cy="14.6" r="2" stroke="#FFF4C2" stroke-width="1.3"/>
+              <circle cx="22.5" cy="14.6" r="2" stroke="#FFF4C2" stroke-width="1.3"/>
             </svg>
           </span>
           <div class="chip-text">
-            <span class="chip-label">واجهة الاستضافة</span>
+            <span class="chip-label">نظام التشغيل والألعاب</span>
             <span class="chip-value" dir="ltr">GoldHEN Multi-FW</span>
           </div>
         </div>
 
-        <!-- أيقونة صيانة الإلكترونيات -->
+        <!-- 3. أيقونة صيانة الهاردوير ورقاقة PS4 -->
         <div class="info-chip">
-          <span class="chip-icon chip-icon-cyan" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="7" y="7" width="10" height="10" rx="2"/>
-              <rect x="10" y="10" width="4" height="4" rx="0.5"/>
+          <span class="chip-icon chip-icon-psblue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6.5" y="6.5" width="11" height="11" rx="2"/>
+              <rect x="9.8" y="9.8" width="4.4" height="4.4" rx="0.6" stroke="#FFD452"/>
               <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>
             </svg>
           </span>
           <div class="chip-text">
-            <span class="chip-label">تخصص المكتب</span>
-            <span class="chip-value">صيانة احترافية وبرمجة</span>
+            <span class="chip-label">تخصص مكتب الشهاب</span>
+            <span class="chip-value">صيانة وبرمجة PS4</span>
           </div>
         </div>
 
-        <!-- أيقونة التوثيق والإشراف -->
+        <!-- 4. أيقونة التوثيق والإشراف الهندسي -->
         <div class="info-chip">
           <span class="chip-icon chip-icon-gold" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2l3 2.2 3.7-.3.7 3.6 3 2.2-1.4 3.4 1.4 3.4-3 2.2-.7 3.6-3.7-.3L12 22l-3-2.2-3.7.3-.7-3.6-3-2.2 1.4-3.4-1.4-3.4 3-2.2.7-3.6 3.7.3L12 2z"/>
-              <path d="M8.8 12.3l2.2 2.2 4.4-4.6"/>
+              <path d="M8.8 12.3l2.2 2.2 4.4-4.6" stroke="#40E2A0" stroke-width="2.1"/>
             </svg>
           </span>
           <div class="chip-text">
@@ -143,18 +223,18 @@
       </section>
     </main>
 
-    <!-- 4. التذييل: توقيع مكتب الشهاب والمهندس -->
+    <!-- 4. التذييل: توقيع مكتب الشهاب والمهندس مع لمسة أيقونات PS4 -->
     <footer class="bottom-footer">
       <div class="signature-bar">
         <span class="sig-item">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/>
           </svg>
           مكتب الشهاب لصيانة الأجهزة الإلكترونية
         </span>
         <span class="sig-divider" aria-hidden="true">|</span>
         <span class="sig-item sig-engineer">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
             <circle cx="12" cy="7" r="4"/>
           </svg>
