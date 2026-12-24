@@ -1,0 +1,640 @@
+/* ==========================================================================
+   مكتب الشهاب لصيانة الأجهزة الإلكترونية — المهندس أحمد ماجد
+   PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host UI Theme
+   ========================================================================== */
+
+:root {
+  --bg-obsidian: #040710;
+  --bg-sapphire: #0b1832;
+  --surface-glass: rgba(9, 19, 40, 0.68);
+  --surface-glass-strong: rgba(10, 22, 46, 0.82);
+
+  --gold-bright: #fff2b2;
+  --gold-primary: #f6c445;
+  --gold-deep: #c48718;
+
+  --cyan-bright: #6ef0ff;
+  --cyan-primary: #00d4ff;
+  --cyan-deep: #0077b6;
+
+  --text-main: #f3f7ff;
+  --text-muted: #9db2d1;
+
+  --border-gold: rgba(246, 196, 69, 0.34);
+  --border-cyan: rgba(0, 212, 255, 0.28);
+
+  --font-arabic: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
+  --font-display: "Orbitron", "Chakra Petch", "Segoe UI", Arial, sans-serif;
+  --font-tech: "Chakra Petch", "Segoe UI", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-obsidian);
+  color: var(--text-main);
+  font-family: var(--font-arabic);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(ellipse 75% 40% at 50% 0%, rgba(16, 78, 156, 0.38) 0%, rgba(7, 20, 46, 0.14) 55%, rgba(4, 7, 16, 0) 100%),
+    linear-gradient(90deg, rgba(3, 5, 11, 0.72) 0%, rgba(3, 5, 11, 0.14) 20%, rgba(3, 5, 11, 0.14) 80%, rgba(3, 5, 11, 0.72) 100%),
+    url("assets/bg-alshihab.svg");
+  background-size: cover, cover, cover;
+  background-position: center top, center center, center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* طبقة وهج محيطي ناعمة في الخلفية */
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 50% 52%, rgba(246, 196, 69, 0.06) 0%, rgba(0, 212, 255, 0.04) 26%, transparent 58%);
+}
+
+/* الهيكل العام للواجهة - متوازن لشاشة واحدة على PS4 والحاسوب */
+.host-shell {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: clamp(14px, 2.2vh, 26px) clamp(18px, 3vw, 44px) clamp(12px, 1.8vh, 22px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ==========================================================================
+   1. الترويسة العلوية (مكتب الشهاب + المهندس أحمد ماجد)
+   ========================================================================== */
+.top-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.brand-cluster {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.brand-logo-wrap {
+  position: relative;
+  width: clamp(50px, 5.8vh, 62px);
+  height: clamp(50px, 5.8vh, 62px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: radial-gradient(circle at center, rgba(246, 196, 69, 0.14), rgba(6, 12, 26, 0.7));
+  border: 1px solid rgba(246, 196, 69, 0.3);
+  box-shadow:
+    0 0 22px rgba(0, 212, 255, 0.14),
+    inset 0 0 12px rgba(246, 196, 69, 0.08);
+  flex-shrink: 0;
+}
+
+.brand-logo {
+  width: 86%;
+  height: 86%;
+  display: block;
+  filter: drop-shadow(0 0 8px rgba(246, 196, 69, 0.35));
+}
+
+.brand-text {
+  text-align: right;
+}
+
+.office-name {
+  margin: 0;
+  font-family: var(--font-arabic);
+  font-size: clamp(1.15rem, 2.15vw, 1.72rem);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0;
+  color: var(--gold-bright);
+  background: linear-gradient(95deg, #fff6cc 0%, #f8cb4e 52%, #7aefff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(246, 196, 69, 0.2));
+}
+
+.host-title {
+  margin: 3px 0 0;
+  font-family: var(--font-tech);
+  font-size: clamp(0.82rem, 1.15vw, 0.98rem);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: #b7cde8;
+  text-transform: uppercase;
+  text-align: right;
+}
+
+/* شارة المهندس أحمد ماجد */
+.engineer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 18px 9px 20px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(12, 26, 54, 0.85) 0%, rgba(7, 15, 34, 0.88) 100%);
+  border: 1px solid var(--border-gold);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.42),
+    0 0 18px rgba(246, 196, 69, 0.1),
+    inset 0 1px 0 rgba(255, 242, 178, 0.16);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.engineer-badge:hover {
+  transform: translateY(-2px);
+  border-color: rgba(246, 196, 69, 0.62);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(246, 196, 69, 0.2);
+}
+
+.badge-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-primary);
+  background: linear-gradient(145deg, rgba(246, 196, 69, 0.18), rgba(0, 212, 255, 0.12));
+  border: 1px solid rgba(246, 196, 69, 0.4);
+  box-shadow: 0 0 12px rgba(246, 196, 69, 0.2);
+  flex-shrink: 0;
+}
+
+.engineer-meta {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  line-height: 1.25;
+}
+
+.engineer-role {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--cyan-bright);
+  opacity: 0.92;
+}
+
+.engineer-name {
+  font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+  font-weight: 800;
+  color: #fff4cc;
+  text-shadow: 0 0 12px rgba(246, 196, 69, 0.28);
+}
+
+/* ==========================================================================
+   2. الخط الفاصل المضيء
+   ========================================================================== */
+.divider-wrap {
+  position: relative;
+  width: 96%;
+  margin: clamp(10px, 1.5vh, 18px) auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tech-divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(0, 212, 255, 0.35) 16%,
+    rgba(246, 196, 69, 0.85) 50%,
+    rgba(0, 212, 255, 0.35) 84%,
+    transparent 100%
+  );
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.35);
+}
+
+.divider-diamond {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  background: var(--gold-bright);
+  border: 1px solid var(--cyan-primary);
+  box-shadow:
+    0 0 12px rgba(246, 196, 69, 0.9),
+    0 0 20px rgba(0, 212, 255, 0.7);
+}
+
+/* ==========================================================================
+   3. المنطقة الرئيسية: رسالة الحالة #msgs + الشعار المركزي GoldHEN
+   ========================================================================== */
+.stage-main {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.5vh, 26px);
+  padding: clamp(10px, 1.8vh, 22px) 0;
+}
+
+/* إطار شريط الرسالة الرئيسي */
+.status-banner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: 96%;
+  padding: clamp(11px, 1.5vh, 16px) clamp(20px, 3vw, 38px);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(12, 27, 56, 0.82) 0%, rgba(6, 14, 30, 0.88) 100%);
+  border: 1px solid rgba(0, 212, 255, 0.38);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.52),
+    0 0 28px rgba(0, 212, 255, 0.14),
+    inset 0 1px 0 rgba(255, 245, 196, 0.2);
+}
+
+.status-banner::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 999px;
+  padding: 1px;
+  background: linear-gradient(90deg, rgba(0, 212, 255, 0.6), rgba(246, 196, 69, 0.85), rgba(0, 212, 255, 0.6));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--cyan-bright);
+  box-shadow:
+    0 0 10px var(--cyan-primary),
+    0 0 18px rgba(0, 212, 255, 0.75);
+  flex-shrink: 0;
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+/* النص المطلوب بوضوح وبشكل ولون خط جديد مميز واحترافي */
+#msgs {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.05vw, 1.78rem);
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  line-height: 1.35;
+  text-align: center;
+  /* لون بديل واضح للمتصفحات القديمة */
+  color: #ffe078;
+  /* تدرج لوني ذهبي فاخر ممزوج بلمعة سماوية احترافية */
+  background: linear-gradient(90deg, #6ef0ff 0%, #fff4c2 22%, #ffd152 50%, #fff4c2 78%, #6ef0ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 14px rgba(246, 196, 69, 0.32)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.8));
+}
+
+/* مسرح الشعار المركزي GoldHEN */
+.emblem-stage {
+  position: relative;
+  width: clamp(230px, 34vh, 330px);
+  height: clamp(230px, 34vh, 330px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 2px 0;
+}
+
+/* الهالة المشعة خلف الشعار (بديل احترافي للهالة الحمراء في المرجع) */
+.emblem-aura {
+  position: absolute;
+  inset: -16%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle closest-side,
+    rgba(246, 196, 69, 0.34) 0%,
+    rgba(198, 134, 24, 0.22) 28%,
+    rgba(0, 175, 240, 0.16) 54%,
+    rgba(12, 42, 92, 0.08) 76%,
+    rgba(4, 7, 16, 0) 100%
+  );
+  animation: auraBreathe 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.emblem-orbit {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-outer {
+  inset: -2%;
+  border: 1px dashed rgba(0, 212, 255, 0.26);
+  animation: spinSlow 36s linear infinite;
+}
+
+.orbit-inner {
+  inset: 5%;
+  border: 1.5px solid transparent;
+  border-top-color: rgba(246, 196, 69, 0.55);
+  border-bottom-color: rgba(0, 212, 255, 0.45);
+  animation: spinReverse 22s linear infinite;
+}
+
+.emblem-core {
+  position: relative;
+  z-index: 2;
+  width: 86%;
+  height: 86%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s ease;
+}
+
+.emblem-core:hover {
+  transform: scale(1.035);
+}
+
+.goldhen-emblem {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter:
+    drop-shadow(0 16px 32px rgba(0, 0, 0, 0.72))
+    drop-shadow(0 0 22px rgba(246, 196, 69, 0.22));
+}
+
+/* ==========================================================================
+   شريط الأيقونات الاحترافية التعريفية
+   ========================================================================== */
+.info-icons-strip {
+  width: 100%;
+  max-width: 1040px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.info-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--surface-glass);
+  border: 1px solid rgba(110, 168, 254, 0.2);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.info-chip:hover {
+  transform: translateY(-2px);
+  border-color: rgba(246, 196, 69, 0.48);
+  background: var(--surface-glass-strong);
+}
+
+.chip-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chip-icon-cyan {
+  color: var(--cyan-bright);
+  background: rgba(0, 212, 255, 0.12);
+  border: 1px solid rgba(0, 212, 255, 0.34);
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.14);
+}
+
+.chip-icon-gold {
+  color: var(--gold-primary);
+  background: rgba(246, 196, 69, 0.12);
+  border: 1px solid rgba(246, 196, 69, 0.36);
+  box-shadow: 0 0 12px rgba(246, 196, 69, 0.14);
+}
+
+.chip-text {
+  display: flex;
+  flex-direction: column;
+  text-align: right;
+  min-width: 0;
+}
+
+.chip-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1.25;
+}
+
+.chip-value {
+  font-family: var(--font-arabic);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #edf4ff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip-value[dir="ltr"] {
+  font-family: var(--font-tech);
+  letter-spacing: 0.04em;
+  color: #ffe79e;
+}
+
+/* ==========================================================================
+   4. التذييل السفلي (توقيع المكتب والمهندس)
+   ========================================================================== */
+.bottom-footer {
+  width: 100%;
+  padding-top: clamp(10px, 1.5vh, 16px);
+  border-top: 1px solid rgba(0, 212, 255, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.signature-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 2px 0;
+  font-size: clamp(0.86rem, 1.12vw, 0.98rem);
+  font-weight: 700;
+  color: #b4cae6;
+}
+
+.sig-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sig-item svg {
+  color: var(--cyan-primary);
+}
+
+.sig-engineer {
+  color: var(--gold-bright);
+}
+
+.sig-engineer svg {
+  color: var(--gold-primary);
+}
+
+.sig-divider {
+  color: rgba(246, 196, 69, 0.4);
+}
+
+/* ==========================================================================
+   الحركات الانسيابية الخفيفة
+   ========================================================================== */
+@keyframes pulseDot {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.16);
+  }
+}
+
+@keyframes auraBreathe {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* ==========================================================================
+   التجاوب الكامل مع الشاشات المختلفة (1080p, 720p, التابلت، والهاتف)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .top-header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .brand-cluster {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .brand-text,
+  .host-title {
+    text-align: center;
+  }
+
+  .info-icons-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 680px;
+  }
+}
+
+@media (max-width: 560px) {
+  .status-banner {
+    border-radius: 18px;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+
+  .status-banner::before {
+    border-radius: 18px;
+  }
+
+  .status-dot {
+    display: none;
+  }
+
+  .info-icons-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .emblem-stage {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot,
+  .emblem-aura,
+  .orbit-outer,
+  .orbit-inner {
+    animation: none;
+  }
+}
