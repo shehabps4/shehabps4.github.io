@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" manifest="505.manifest">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مكتب الشهاب لصيانة الأجهزة الإلكترونية | PS4 [5.05] 7.00 - 14.02 FW GoldHEN Host</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<script>
+history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
+function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));if(window.msgs)window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
+function DisplayCacheProgress(){if(window.msgs)window.msgs.innerHTML="Cache Installed Successfully ✔";setTimeout(function(){if(window.msgs)window.msgs.innerHTML="Now Close And Re-Open Your Browser ...";},1500);}
+window.applicationCache.addEventListener("progress",DLProgress,false);
+window.applicationCache.oncached=function(e){DisplayCacheProgress();};
+window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+window.applicationCache.onerror=function(e){if(window.msgs)window.msgs.innerHTML="Error Installing Cache! - Clear and Re-Open Your Browser ...";};
+</script>
+  <div class="host-shell">
+    <!-- 1. الترويسة العلوية الثابتة الخفيفة مع أيقونات PlayStation 4 واسم المكتب والمهندس -->
+    <header class="top-header">
+      <div class="brand-cluster">
+        <div class="brand-logo-wrap">
+          <img
+            src="assets/logo-alshihab.svg"
+            alt="شعار مكتب الشهاب لصيانة الأجهزة الإلكترونية"
+            class="brand-logo"
+            width="54"
+            height="54"
+          >
+        </div>
+        <div class="brand-text">
+          <h1 class="office-name">مكتب الشهاب لصيانة الأجهزة الإلكترونية</h1>
+          <div class="host-title-row" dir="ltr">
+            <span class="ps4-pill-tag">
+              <svg viewBox="0 0 36 16" width="22" height="10" aria-hidden="true">
+                <polygon points="5,1 35,1 33,6 3,6" fill="#7CC8FF"/>
+                <line x1="4" y1="8" x2="32" y2="8" stroke="#00E5FF" stroke-width="1.8" stroke-linecap="round"/>
+                <polygon points="3,10 33,10 31,15 1,15" fill="#F8CB4E"/>
+              </svg>
+              PS4
+            </span>
+            <p class="host-title">[5.05] 7.00 - 14.02 FW GoldHEN Host</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- أزرار PlayStation 4 الثابتة -->
+      <div class="header-ps-buttons" aria-hidden="true">
+        <span class="ps-btn ps-btn-tri">
+          <svg viewBox="0 0 24 24" width="15" height="15"><polygon points="12,4 21,19 3,19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="ps-btn ps-btn-cir">
+          <svg viewBox="0 0 24 24" width="15" height="15"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+        </span>
+        <span class="ps-btn ps-btn-cro">
+          <svg viewBox="0 0 24 24" width="15" height="15"><path d="M5 5 L19 19 M19 5 L5 19" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg>
+        </span>
+        <span class="ps-btn ps-btn-sqr">
+          <svg viewBox="0 0 24 24" width="15" height="15"><rect x="5" y="5" width="14" height="14" rx="1.2" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+        </span>
+      </div>
+
+      <!-- شارة المهندس المشرف -->
+      <div class="engineer-badge" aria-label="المهندس المشرف">
+        <span class="badge-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3z"/>
+            <circle cx="12" cy="10" r="2.6"/>
+            <path d="M8.5 16.2c.9-1.5 2.1-2.2 3.5-2.2s2.6.7 3.5 2.2"/>
+          </svg>
+        </span>
+        <div class="engineer-meta">
+          <span class="engineer-role">بإشراف وتصميم</span>
+          <span class="engineer-name">المهندس أحمد ماجد</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. شريط إضاءة PlayStation 4 الفاصل -->
+    <div class="divider-wrap" aria-hidden="true">
+      <hr class="tech-divider">
+      <span class="divider-lightbar"></span>
+    </div>
+
+    <!-- 3. المنطقة الرئيسية الثابتة الخفيفة -->
+    <main class="stage-main">
+      <!-- شريط الحالة الرئيسي مع أيقونات DualShock 4 وإبقاء id="msgs" -->
+      <div class="status-banner">
+        <div class="banner-ps-pair" aria-hidden="true">
+          <svg class="ps-sym-tri" viewBox="0 0 24 24" width="18" height="18"><polygon points="12,4 21,19 3,19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+          <svg class="ps-sym-cir" viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+        </div>
+
+        <h1 id="msgs" dir="ltr">Starting Cache Installation...</h1>
+
+        <div class="banner-ps-pair" aria-hidden="true">
+          <svg class="ps-sym-cro" viewBox="0 0 24 24" width="18" height="18"><path d="M5 5 L19 19 M19 5 L5 19" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg>
+          <svg class="ps-sym-sqr" viewBox="0 0 24 24" width="18" height="18"><rect x="5" y="5" width="14" height="14" rx="1.2" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>
+        </div>
+      </div>
+
+      <!-- الشعار المركزي GoldHEN الثابت (بدون أي دوران أو حركة) -->
+      <section class="emblem-stage" aria-label="شعار GoldHEN و PlayStation 4">
+        <img
+          src="assets/GoldHEN.svg"
+          alt="PlayStation 4 GoldHEN Al-Shihab Edition"
+          class="goldhen-emblem"
+          width="300"
+          height="300"
+        >
+      </section>
+
+      <!-- شريط بطاقات وأيقونات PlayStation 4 الثابتة -->
+      <section class="info-icons-strip" aria-label="مميزات PlayStation 4 ومكتب الشهاب">
+        <div class="info-chip">
+          <span class="chip-icon chip-icon-psblue" aria-hidden="true">
+            <svg viewBox="0 0 36 22" width="26" height="16" fill="none">
+              <polygon points="6,2 34,2 31,9 3,9" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <line x1="4" y1="11.5" x2="31" y2="11.5" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round"/>
+              <polygon points="4,14 32,14 29,20 1,20" fill="currentColor" fill-opacity="0.12" stroke="#FFD452" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <div class="chip-text">
+            <span class="chip-label">أجهزة PlayStation 4</span>
+            <span class="chip-value" dir="ltr">FW 5.05 • 7.00–14.02</span>
+          </div>
+        </div>
+
+        <div class="info-chip">
+          <span class="chip-icon chip-icon-gold" aria-hidden="true">
+            <svg viewBox="0 0 36 26" width="26" height="20" fill="none">
+              <path d="M9.5 4.5 H26.5 C30 4.5 32.5 7.5 33.5 13.5 L34.2 19 C34.6 22 32.2 24 29.4 23.2 C27 22.5 25.8 20 24 17.5 H12 C10.2 20 9 22.5 6.6 23.2 C3.8 24 1.4 22 1.8 19 L2.5 13.5 C3.5 7.5 6 4.5 9.5 4.5 Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+              <rect x="13.5" y="6.5" width="9" height="4.5" rx="1" stroke="#00E5FF" stroke-width="1.2"/>
+              <path d="M8.5 9.5 V13.5 M6.5 11.5 H10.5" stroke="#FFF4C2" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="27.5" cy="9.2" r="1.2" fill="#40E2A0"/>
+              <circle cx="29.7" cy="11.4" r="1.2" fill="#FF6666"/>
+              <circle cx="27.5" cy="13.6" r="1.2" fill="#6B9EFF"/>
+              <circle cx="25.3" cy="11.4" r="1.2" fill="#F07EE0"/>
+              <circle cx="13.5" cy="14.6" r="2" stroke="#FFF4C2" stroke-width="1.3"/>
+              <circle cx="22.5" cy="14.6" r="2" stroke="#FFF4C2" stroke-width="1.3"/>
+            </svg>
+          </span>
+          <div class="chip-text">
+            <span class="chip-label">نظام التشغيل والألعاب</span>
+            <span class="chip-value" dir="ltr">GoldHEN Multi-FW</span>
+          </div>
+        </div>
+
+        <div class="info-chip">
+          <span class="chip-icon chip-icon-psblue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6.5" y="6.5" width="11" height="11" rx="2"/>
+              <rect x="9.8" y="9.8" width="4.4" height="4.4" rx="0.6" stroke="#FFD452"/>
+              <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>
+            </svg>
+          </span>
+          <div class="chip-text">
+            <span class="chip-label">تخصص مكتب الشهاب</span>
+            <span class="chip-value">صيانة وبرمجة PS4</span>
+          </div>
+        </div>
+
+        <div class="info-chip">
+          <span class="chip-icon chip-icon-gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2l3 2.2 3.7-.3.7 3.6 3 2.2-1.4 3.4 1.4 3.4-3 2.2-.7 3.6-3.7-.3L12 22l-3-2.2-3.7.3-.7-3.6-3-2.2 1.4-3.4-1.4-3.4 3-2.2.7-3.6 3.7.3L12 2z"/>
+              <path d="M8.8 12.3l2.2 2.2 4.4-4.6" stroke="#40E2A0" stroke-width="2.1"/>
+            </svg>
+          </span>
+          <div class="chip-text">
+            <span class="chip-label">إشراف هندسي</span>
+            <span class="chip-value">م. أحمد ماجد</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 4. التذييل الثابت -->
+    <footer class="bottom-footer">
+      <div class="signature-bar">
+        <span class="sig-item">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/>
+          </svg>
+          مكتب الشهاب لصيانة الأجهزة الإلكترونية
+        </span>
+        <span class="sig-divider" aria-hidden="true">|</span>
+        <span class="sig-item sig-engineer">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          المهندس أحمد ماجد
+        </span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
